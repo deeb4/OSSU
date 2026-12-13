@@ -1,4 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<session version="1.0">
-<refactoring comment="Rename compilation unit &apos;pet.java&apos; to &apos;Pet.java&apos;&#x0A;- Original project: &apos;Lab2&apos;&#x0A;- Original element: &apos;pet.java&apos;&#x0A;- Renamed element: &apos;Pet.java&apos;" description="Rename compilation unit &apos;pet.java&apos;" flags="2" id="org.eclipse.jdt.ui.rename.compilationunit" input="/src&lt;{pet.java" name="Pet.java" references="false" stamp="1791655155804" version="1.0"/>
-</session>

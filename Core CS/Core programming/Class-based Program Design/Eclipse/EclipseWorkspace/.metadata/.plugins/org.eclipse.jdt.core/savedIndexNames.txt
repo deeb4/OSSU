@@ -1,9 +1,0 @@
-INDEX VERSION 1.134+/home/ahmed/Documents/CS/OSSU/Core CS/Core programming/Class-based Program Design/Eclipse/EclipseWorkspace/.metadata/.plugins/org.eclipse.jdt.core
-1865797976.index
-1412680892.index
-1268490287.index
-3443170566.index
-261536288.index
-1416761097.index
-1027201420.index
-460390469.index
