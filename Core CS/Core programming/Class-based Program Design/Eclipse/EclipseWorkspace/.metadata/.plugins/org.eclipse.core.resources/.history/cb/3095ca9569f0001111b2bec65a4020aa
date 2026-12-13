@@ -1,0 +1,91 @@
+import tester.Tester;
+
+interface IOperation {
+  
+}
+// takes a single picture and draws it twice as large
+class Scale implements IOperation {
+  IPicture picture;
+  Scale(IPicture picture) {
+    this.picture = picture;
+  }
+}
+// takes two pictures, and draws picture1 to the left of picture2
+class Beside implements IOperation {
+  IPicture picture1;
+  IPicture picture2;
+  Beside(IPicture picture1, IPicture picture2) {
+    this.picture1 = picture1;
+    this.picture2 = picture2;
+  }
+}
+// takes two pictures, and draws top-picture on top of bottom-picture, with their centers aligned
+class Overlay implements IOperation {
+  IPicture top;
+  IPicture bottom;
+  Overlay(IPicture top, IPicture bottom) {
+    this.top = top;
+    this.bottom = bottom;
+  }
+}
+interface IPicture {
+  int getWidth();
+  int countShapes();
+  int compoDepth();
+  IPicture mirror();
+  String pictureRecipe();
+}
+class Shape implements IPicture {
+  String kind; // circle, square, etc..
+  int size; // tall is wide
+  Shape(String kind, int size) {
+    this.kind = kind;
+    this.size = size;
+  }
+  public int getWidth() {
+    return 0;
+  }
+  public int countShapes() {
+    return 0;
+  }
+  public int compoDepth() {
+    return 0;
+  }
+  public IPicture mirror() {
+    return new Shape("", 0);
+  }
+  public String pictureRecipe() {
+    return "";
+  }
+}
+class Combo implements IPicture {
+  String name; // describing the resulting picture
+  IOperation operation; // describing how this image was put together
+  Combo(String name, IOperation operation) {
+    this.name = name;
+    this.operation = operation;
+  }
+  public int getWidth() {
+    return 0;
+  }
+  public int countShapes() {
+    return 0;
+  }
+  public int compoDepth() {
+    return 0;
+  }
+  public IPicture mirror() {
+    return new Shape("", 0);
+  }
+  public String pictureRecipe() {
+    return "";
+  }
+}
+
+class ExamplesPicture {
+  IPicture circle = new Shape("circle", 20);
+  IPicture square = new Shape("square", 30);
+  IPicture bigCircle = new Combo("big circle", new Scale(this.circle));
+  IPicture squareOnCircle = new Combo("square on circle", new Overlay(this.square, this.circle));
+  IPicture doubledSquareOnCircle = new Combo("doubled square on circle", new Beside(this.square, this.circle));
+}

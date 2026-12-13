@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<projectDescription>
+	<name>Lab2</name>
+	<comment></comment>
+	<projects>
+	</projects>
+	<buildSpec>
+		<buildCommand>
+			<name>org.eclipse.jdt.core.javabuilder</name>
+			<arguments>
+			</arguments>
+		</buildCommand>
+	</buildSpec>
+	<natures>
+		<nature>org.eclipse.jdt.core.javanature</nature>
+	</natures>
+	<linkedResources>
+		<link>
+			<name>src/BookLists.java</name>
+			<type>1</type>
+			<location>/home/ahmed/Documents/CS/OSSU/Core CS/Core programming/Class-based Program Design/Lectures/Lecture 5_ Methods for self-referential lists/BookLists.java</location>
+		</link>
+		<link>
+			<name>src/IShape.java</name>
+			<type>1</type>
+			<location>/home/ahmed/Documents/CS/OSSU/Core CS/Core programming/Class-based Program Design/Lectures/Lecture 4_ Methods for unions/IShape.java</location>
+		</link>
+	</linkedResources>
+</projectDescription>

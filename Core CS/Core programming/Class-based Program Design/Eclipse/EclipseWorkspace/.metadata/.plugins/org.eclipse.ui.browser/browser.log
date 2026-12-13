@@ -1,0 +1,6 @@
+
+Dec 03, 2026 09:04:48.23 NEW SESSION
+Dec 03, 2026 09:04:48.24 restorecon: SELinux: Could not get canonical path for /home/ahmed/.config/mozilla/firefox/*/gmp-widevinecdm/* restorecon: No such file or directory.
+
+Dec 06, 2026 11:51:02.74 NEW SESSION
+Dec 06, 2026 11:51:02.74 restorecon: SELinux: Could not get canonical path for /home/ahmed/.config/mozilla/firefox/*/gmp-widevinecdm/* restorecon: No such file or directory.

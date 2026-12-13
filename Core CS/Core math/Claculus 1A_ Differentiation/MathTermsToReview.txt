@@ -1,0 +1,3 @@
+Intermediate Value Theorem
+Implicit function
+ln

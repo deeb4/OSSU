@@ -1,0 +1,24 @@
+import tester.*;
+
+class Dog{
+  String name;
+  String bread;
+  int yob;
+  String state;
+  boolean hypoallergenic;
+  
+  Dog(String name, String bread, int yob, String state, boolean hypoallergenic){
+    this.name = name;
+    this.bread = bread;
+    this.yob = yob;
+    this.state = state;
+    this.hypoallergenic = hypoallergenic;
+  }
+}
+
+class ExamplesDog{
+  ExamplesDog(){}
+  
+  Dog huffle = new Dog("Hufflepuff", "Wheaten Terrier", 2012, "TX", true);
+  Dog pearl = new Dog("Pearl", "Labrador Retriever", 2016, "MA", false);
+}

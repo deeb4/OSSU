@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section name="Workbench">
+	<section name="java.lang.Class">
+		<item key="replaceBarOpen" value="true"/>
+		<list key="replacehistory">
+			<item value="childYob"/>
+			<item value="Birth"/>
+			<item value="isMale"/>
+			<item value="IceCream1"/>
+			<item value="AuthorA"/>
+			<item value="BookA"/>
+			<item value="Book2"/>
+			<item value="Book1"/>
+			<item value="PersonAT"/>
+			<item value="BusStop"/>
+		</list>
+		<list key="findhistory">
+			<item value="chiledYob"/>
+			<item value="Born"/>
+			<item value="IsMale"/>
+			<item value="IceCream"/>
+			<item value="double"/>
+			<item value="Book"/>
+			<item value="Author"/>
+			<item value="Person"/>
+			<item value="BusStation"/>
+		</list>
+	</section>
+</section>

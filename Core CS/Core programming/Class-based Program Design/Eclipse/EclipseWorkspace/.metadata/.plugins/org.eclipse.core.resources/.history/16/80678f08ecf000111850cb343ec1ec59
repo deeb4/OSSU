@@ -1,0 +1,142 @@
+import tester.Tester;
+
+interface IOperation {
+  int getWidth();
+  int countShapes();
+  int comboDepth();
+  IPicture mirror();
+  String pictureRecipe(int depth);
+}
+// takes a single picture and draws it twice as large
+class Scale implements IOperation {
+  IPicture picture;
+  Scale(IPicture picture) {
+    this.picture = picture;
+  }
+  public int getWidth() {
+    return this.picture.getWidth();
+  }
+  public int countShapes() {
+    return 1;
+  }
+  public int comboDepth() {
+    return 0;
+  }
+  public IPicture mirror() {
+    return this;
+  }
+  public String pictureRecipe(int depth) {
+    return "";
+  }
+}
+// takes two pictures, and draws picture1 to the left of picture2
+class Beside implements IOperation {
+  IPicture picture1; // left
+  IPicture picture2; // right
+  Beside(IPicture picture1, IPicture picture2) {
+    this.picture1 = picture1;
+    this.picture2 = picture2;
+  }
+  public int getWidth() {
+    return 0;
+  }
+  public int countShapes() {
+    return 0;
+  }
+  public int comboDepth() {
+    return 1;
+  }
+  public IPicture mirror() {
+    
+  }
+  public String pictureRecipe(int depth) {
+    return "";
+  }
+}
+// takes two pictures, and draws top-picture on top of bottom-picture, with their centers aligned
+class Overlay implements IOperation {
+  IPicture top;
+  IPicture bottom;
+  Overlay(IPicture top, IPicture bottom) {
+    this.top = top;
+    this.bottom = bottom;
+  }
+  public int getWidth() {
+    
+  }
+  public int countShapes() {
+    return 0;
+  }
+  public int comboDepth() {
+    return 1;
+  }
+  public IPicture mirror() {
+    retrun 
+  }
+  public String pictureRecipe(int depth) {
+    return "";
+  }
+}
+interface IPicture {
+  int getWidth();
+  int countShapes();
+  int comboDepth();
+  IPicture mirror();
+  String pictureRecipe(int depth);
+}
+class Shape implements IPicture {
+  String kind; // circle, square, etc..
+  int size; // tall is wide
+  Shape(String kind, int size) {
+    this.kind = kind;
+    this.size = size;
+  }
+  public int getWidth() {
+    return this.size;
+  }
+  public int countShapes() {
+    return 1;
+  }
+  public int comboDepth() {
+    return 0;
+  }
+  public IPicture mirror() {
+    return this;
+  }
+  public String pictureRecipe(int depth) {
+    return "";
+  }
+}
+class Combo implements IPicture {
+  String name; // describing the resulting picture
+  IOperation operation; // describing how this image was put together
+  Combo(String name, IOperation operation) {
+    this.name = name;
+    this.operation = operation;
+  }
+  public int getWidth() {
+    return this.operation.getWidth();
+  }
+  public int countShapes() {
+    return this.operation.countShapes();
+  }
+  public int comboDepth() {
+    return 1 + this.operation.comboDepth();
+  }
+  public IPicture mirror() {
+    return new Combo(this.name, this.operation.mirror());
+  }
+  public String pictureRecipe(int depth) {
+    if (depth <= 0)
+      return this.name;
+    return this.operation.pictureRecipe(depth - 1);
+  }
+}
+
+class ExamplesPicture {
+  IPicture circle = new Shape("circle", 20);
+  IPicture square = new Shape("square", 30);
+  IPicture bigCircle = new Combo("big circle", new Scale(this.circle));
+  IPicture squareOnCircle = new Combo("square on circle", new Overlay(this.square, this.circle));
+  IPicture doubledSquareOnCircle = new Combo("doubled square on circle", new Beside(this.squareOnCircle, this.squareOnCircle));
+}

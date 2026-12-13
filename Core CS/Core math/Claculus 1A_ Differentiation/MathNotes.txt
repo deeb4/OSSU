@@ -1,0 +1,53 @@
+sec^2 = 1/cos^2
+
+Secant line equation:
+y = ((f(b) − f(a)) / (b − a)) * ((x−a) + f(a))
+
+Tangent line (linear approximation):
+f(x) = f(a) + f'(a) * (x-a)
+
+Power Rule:
+h'(x) = f'(x) * g(x) + f(x) * g'(x)
+
+Quotient Rule:
+h'(x) = (f'(x) * g(x) - f(x) * g'(x)) / g(x)^2
+
+Chain Rule:
+h'(x) = f'(g(x)) * g'(x)
+
+dy/dx = dy/du * du/dx
+
+Inverse function:
+g'(x) = 1/f'(g(x))
+
+M(e) = d/dx e^x |x=0 = 1
+
+d/dx a^x = M(a)*a^x
+
+de^x/dx = e^x
+
+d/dx e^x = e^x
+
+d/dx e^u = e^u * u'
+
+d/dx a^x = M(a)a^x
+
+M(a) = d/dx a^x |x=0 = lim dx->0 (a^dx - 1) / dx
+
+Logarithms:
+
+Properties of ln(x) & log a (x):
+
+ln(a1a2) = ln(a1)+ln(a2)
+e^b1 * e^b2 = e^b1+b2
+
+ln(a^n) = n ln(a)
+(e^b)^n = e^bn
+
+log10(x) is the inverse of 10^x
+the natural log, denoted ln(x), is the inverse function of e^x
+
+ln(e^x) = x
+e^ln(x) = x
+ln(ab) = ln(a) + ln(b)
+ln(a^b) = b*ln(a)
