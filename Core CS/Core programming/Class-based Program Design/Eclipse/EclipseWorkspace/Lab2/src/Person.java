@@ -230,7 +230,7 @@ class Person implements IAT{
      * this.dad.numPartialGens() -- int
      * this.dad.numPartialGens() -- int
      */
-    return Math.max(1 + this.mom.numPartialGens(), this.dad.numPartialGens());
+    return 1 + Math.max(this.mom.numPartialGens(), this.dad.numPartialGens());
   }
   public boolean wellFormed() {
     /* Template:
@@ -295,8 +295,9 @@ class Person implements IAT{
     return this.mom.youngerOf(this.dad);
   }
   public IAT youngerOf(IAT other) {
-    if (other.bornInOrBefore(this.yob)) return this;
-                                        return other;
+    if (other.bornInOrBefore(this.yob))
+      return this;
+    return other;
   } 
   public boolean bornInOrBefore(int yob) {
     return this.yob <= yob;
