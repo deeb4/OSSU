@@ -13,21 +13,21 @@ import tester.Tester;
  */
 
 interface ILoInteger {
-  boolean containsEvenAndPositiveAndBetween5and10();
+  boolean containsEvenAndPositiveAndOddAndBetween5and10();
   boolean containsEven();
-  boolean containsPositive();
+  boolean containsPositiveAndOdd();
   boolean containsBetween5and10();
 }
 
 class MtLoInteger implements ILoInteger {
   MtLoInteger() {}
-  public boolean containsEvenAndPositiveAndBetween5and10() {
+  public boolean containsEvenAndPositiveAndOddAndBetween5and10() {
     return false;
   }
   public boolean containsEven() {
     return false;
   }
-  public boolean containsPositive() {
+  public boolean containsPositiveAndOdd() {
     return false;
   }
   public boolean containsBetween5and10() {
@@ -41,9 +41,9 @@ class ConsLoInteger implements ILoInteger {
     this.first = first;
     this.rest = rest;
   }
-  public boolean containsEvenAndPositiveAndBetween5and10() {
+  public boolean containsEvenAndPositiveAndOddAndBetween5and10() {
     return containsEven()
-        && containsPositive()
+        && containsPositiveAndOdd()
         && containsBetween5and10();
   }
   public boolean containsEven() {
@@ -51,9 +51,9 @@ class ConsLoInteger implements ILoInteger {
       return this.rest.containsEven();
     return true;
   }
-  public boolean containsPositive() {
-    if (this.first < 0)
-      return this.rest.containsPositive();
+  public boolean containsPositiveAndOdd() {
+    if (this.first % 2 == 0 || this.first < 0)
+      return this.rest.containsPositiveAndOdd();
     return true;
   }
   public boolean containsBetween5and10() {
@@ -73,14 +73,14 @@ class ExamplesIntegers {
   ILoInteger i6 = new ConsLoInteger(-4, new ConsLoInteger(11, mt));
   ILoInteger i7 = new ConsLoInteger(-3, new ConsLoInteger(-10, mt));
   boolean testcontainsEvenAndPositiveAndBetween5and10(Tester t) {
-    return t.checkExpect(mt.containsEvenAndPositiveAndBetween5and10(), false)
-        && t.checkExpect(i1.containsEvenAndPositiveAndBetween5and10(), true)
-        && t.checkExpect(i2.containsEvenAndPositiveAndBetween5and10(), true)
-        && t.checkExpect(i3.containsEvenAndPositiveAndBetween5and10(), false)
-        && t.checkExpect(i4.containsEvenAndPositiveAndBetween5and10(), true)
-        && t.checkExpect(i5.containsEvenAndPositiveAndBetween5and10(), false)
-        && t.checkExpect(i6.containsEvenAndPositiveAndBetween5and10(), false)
-        && t.checkExpect(i7.containsEvenAndPositiveAndBetween5and10(), false);
+    return t.checkExpect(mt.containsEvenAndPositiveAndOddAndBetween5and10(), false)
+        && t.checkExpect(i1.containsEvenAndPositiveAndOddAndBetween5and10(), true)
+        && t.checkExpect(i2.containsEvenAndPositiveAndOddAndBetween5and10(), true)
+        && t.checkExpect(i3.containsEvenAndPositiveAndOddAndBetween5and10(), false)
+        && t.checkExpect(i4.containsEvenAndPositiveAndOddAndBetween5and10(), false)
+        && t.checkExpect(i5.containsEvenAndPositiveAndOddAndBetween5and10(), false)
+        && t.checkExpect(i6.containsEvenAndPositiveAndOddAndBetween5and10(), false)
+        && t.checkExpect(i7.containsEvenAndPositiveAndOddAndBetween5and10(), false);
   }
   boolean testContainsEven(Tester t) {
     return t.checkExpect(mt.containsEven(), false)
@@ -92,15 +92,15 @@ class ExamplesIntegers {
         && t.checkExpect(i6.containsEven(), true)
         && t.checkExpect(i7.containsEven(), true);
   }
-  boolean testContainsPositive(Tester t) {
-    return t.checkExpect(mt.containsPositive(), false)
-        && t.checkExpect(i1.containsPositive(), true)
-        && t.checkExpect(i2.containsPositive(), true)
-        && t.checkExpect(i3.containsPositive(), true)
-        && t.checkExpect(i4.containsPositive(), true)
-        && t.checkExpect(i5.containsPositive(), true)
-        && t.checkExpect(i6.containsPositive(), true)
-        && t.checkExpect(i7.containsPositive(), false);
+  boolean testContainsPositiveAndOdd(Tester t) {
+    return t.checkExpect(mt.containsPositiveAndOdd(), false)
+        && t.checkExpect(i1.containsPositiveAndOdd(), true)
+        && t.checkExpect(i2.containsPositiveAndOdd(), true)
+        && t.checkExpect(i3.containsPositiveAndOdd(), true)
+        && t.checkExpect(i4.containsPositiveAndOdd(), false)
+        && t.checkExpect(i5.containsPositiveAndOdd(), true)
+        && t.checkExpect(i6.containsPositiveAndOdd(), true)
+        && t.checkExpect(i7.containsPositiveAndOdd(), false);
   }
   boolean testContainsBetween5and10(Tester t) {
     return t.checkExpect(mt.containsBetween5and10(), false)
