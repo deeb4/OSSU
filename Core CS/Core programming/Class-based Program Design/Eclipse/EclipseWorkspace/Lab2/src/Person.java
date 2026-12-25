@@ -2,21 +2,21 @@ import tester.Tester;
 
 // to represent an ancestor tree
 interface IAT {
- int count();
- int helperCount();
- int countFemaleAnc();
- int countFemaleAncHelper();
- int femaleAncOver40();
- int femaleAncOver40Helper();
- int numTotalGens();
- int numPartialGens();
- boolean wellFormed();
- boolean wellFormedHelper(int childYob);
- ILoString ancNames();
- IAT youngestGrandparent();
- IAT youngestParent();
- IAT youngerOf(IAT other);
- boolean bornInOrBefore(int yob);
+  int count();
+  int helperCount();
+  int countFemaleAnc();
+  int countFemaleAncHelper();
+  int femaleAncOver40();
+  int femaleAncOver40Helper();
+  int numTotalGens();
+  int numPartialGens();
+  boolean wellFormed();
+  boolean wellFormedHelper(int childYob);
+  ILoString ancNames();
+  IAT youngestGrandparent();
+  IAT youngestParent();
+  IAT youngerOf(IAT other);
+  boolean bornInOrBefore(int yob);
 }
 
 interface ILoString {
@@ -312,61 +312,60 @@ class ExamplesIAT{
   IAT emma = new Person("Emma", 1906, false, new Unknown(), new Unknown());
   IAT eustace = new Person("Eustace", 1907, true, new Unknown(), new Unknown());
 
-  IAT david = new Person("David", 1925, true, new Unknown(), this.edward);
+  IAT david = new Person("David", 1925, true, new Unknown(), edward);
   IAT daisy = new Person("Daisy", 1927, false, new Unknown(), new Unknown());
   IAT dana = new Person("Dana", 1933, false, new Unknown(), new Unknown());
-  IAT darcy = new Person("Darcy", 1930, false, this.emma, this.eustace);
-  IAT darren = new Person("Darren", 1935, true, this.enid, new Unknown());
+  IAT darcy = new Person("Darcy", 1930, false, emma, eustace);
+  IAT darren = new Person("Darren", 1935, true, enid, new Unknown());
   IAT dixon = new Person("Dixon", 1936, true, new Unknown(), new Unknown());
 
-  IAT clyde = new Person("Clyde", 1955, true, this.daisy, this.david);
-  IAT candace = new Person("Candace", 1960, false, this.dana, this.darren);
-  IAT cameron = new Person("Cameron", 1959, true, new Unknown(), this.dixon);
-  IAT claire = new Person("Claire", 1956, false, this.darcy, new Unknown());
+  IAT clyde = new Person("Clyde", 1955, true, daisy, david);
+  IAT candace = new Person("Candace", 1960, false, dana, darren);
+  IAT cameron = new Person("Cameron", 1959, true, new Unknown(), dixon);
+  IAT claire = new Person("Claire", 1956, false, darcy, new Unknown());
 
-  IAT bill = new Person("Bill", 1980, true, this.candace, this.clyde);
-  IAT bree = new Person("Bree", 1981, false, this.claire, this.cameron);
+  IAT bill = new Person("Bill", 1980, true, candace, clyde);
+  IAT bree = new Person("Bree", 1981, false, claire, cameron);
 
-  IAT andrew = new Person("Andrew", 2001, true, this.bree, this.bill);
+  IAT andrew = new Person("Andrew", 2001, true, bree, bill);
   
   boolean testCount(Tester t) {
-    return t.checkExpect(this.andrew.count(), 16) &&
-           t.checkExpect(this.david.count(), 1) &&
-           t.checkExpect(this.enid.count(), 0) &&
-           t.checkExpect(new Unknown().count(), 0);
+    return t.checkExpect(andrew.count(), 16)
+        && t.checkExpect(david.count(), 1)
+        && t.checkExpect(enid.count(), 0)
+        && t.checkExpect(new Unknown().count(), 0);
   }
   boolean testCountFemaleAnc(Tester t) {
-    return t.checkExpect(this.andrew.countFemaleAnc(), 8);
+    return t.checkExpect(andrew.countFemaleAnc(), 8);
   }
   boolean testFemaleAncOver40(Tester t) {
-    return t.checkExpect(this.andrew.femaleAncOver40(), 7);
+    return t.checkExpect(andrew.femaleAncOver40(), 7);
   }
   boolean testNumGens(Tester t) {
-    return
-      t.checkExpect(this.andrew.numTotalGens(), 3) &&
-      t.checkExpect(this.andrew.numPartialGens(), 5) &&
-      t.checkExpect(this.enid.numTotalGens(), 1) &&
-      t.checkExpect(this.enid.numPartialGens(), 1) &&
-      t.checkExpect(new Unknown().numTotalGens(), 0) &&
-      t.checkExpect(new Unknown().numPartialGens(), 0);
+    return t.checkExpect(andrew.numTotalGens(), 3)
+        && t.checkExpect(andrew.numPartialGens(), 5)
+        && t.checkExpect(enid.numTotalGens(), 1)
+        && t.checkExpect(enid.numPartialGens(), 1)
+        && t.checkExpect(new Unknown().numTotalGens(), 0)
+        && t.checkExpect(new Unknown().numPartialGens(), 0);
   }
   boolean testWellFormed(Tester t) {
-    return t.checkExpect(this.andrew.wellFormed(), true)
-        && t.checkExpect(this.bill.wellFormed(), true)
+    return t.checkExpect(andrew.wellFormed(), true)
+        && t.checkExpect(bill.wellFormed(), true)
         && t.checkExpect(new Unknown().wellFormed(), true)
-        && t.checkExpect(new Person("new person", 2, true, new Unknown(), this.andrew).wellFormed(), false);
+        && t.checkExpect(new Person("new person", 2, true, new Unknown(), andrew).wellFormed(), false);
   }
   boolean testAncNames(Tester t) {
-    return t.checkExpect(this.david.ancNames(), new ConsLoString("David",
+    return t.checkExpect(david.ancNames(), new ConsLoString("David",
                                                   new ConsLoString("Edward",
-                                                    new MtLoString()))) &&
-           t.checkExpect(this.candace.ancNames(), new ConsLoString("Candace",
+                                                    new MtLoString())))
+        && t.checkExpect(candace.ancNames(), new ConsLoString("Candace",
                                                     new ConsLoString("Dana",
                                                       new ConsLoString("Darren",
                                                         new ConsLoString("Enid",
                                                           new MtLoString())))));
   }
   boolean testYoungestGrandparent(Tester t) {
-    return t.checkExpect(this.candace.youngestGrandparent(), this.enid);
+    return t.checkExpect(candace.youngestGrandparent(), enid);
   }
 }
